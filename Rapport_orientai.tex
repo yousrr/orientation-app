@@ -92,7 +92,11 @@
 %========================
 \begin{titlepage}
     \centering
-    \vspace*{2cm}
+    \vspace*{1cm}
+
+    \includegraphics[width=0.28\textwidth]{\detokenize{screens/EMSI.png}}
+
+    \vspace{1cm}
     
     {\Huge\bfseries\color{mainblue} Cahier des Charges\par}
     \vspace{0.7cm}
@@ -108,7 +112,7 @@
     \vspace{2cm}
     
     \begin{flushleft}
-    \textbf{Réalisé par :} Bourakkadi Yosur / Elmardi Ayoub \\
+    \textbf{Réalisé par :} Bourakkadi Yousr / Elmardi Ayoub \\
     \textbf{Niveau :} 4\textsuperscript{ème} année / IA \& DATA \\
     \textbf{Établissement :} EMSI \\
     \textbf{Année universitaire :} 2025 - 2026 \\
@@ -119,6 +123,20 @@
     
     {\large \today \par}
 \end{titlepage}
+
+%========================
+% REMERCIEMENTS
+%========================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à remercier notre encadrant pour son accompagnement, ses conseils et ses orientations tout au long de la réalisation de ce projet.
+
+Nous remercions également l'EMSI pour le cadre de formation fourni, ainsi que l'ensemble des enseignants qui ont contribué à notre apprentissage dans les domaines de l'intelligence artificielle, de la data science et du développement web.
+
+Enfin, nous remercions toutes les personnes qui nous ont soutenus et encouragés durant les différentes étapes de conception, de développement et de rédaction de ce travail.
+
+\newpage
 
 %========================
 % TOC
@@ -151,7 +169,7 @@ Le projet développé dans \texttt{orientation-app} repose sur trois composants 
 \begin{itemize}[label=--]
     \item une \textbf{application web Flask} pour la saisie et l'affichage des résultats ;
     \item un \textbf{modèle de machine learning} entraîné hors ligne puis chargé dans l'application ;
-    \item un \textbf{dataset d'étudiants marocains simulés} utilisé pour l'entraînement et l'évaluation initiale.
+    \item un \textbf{dataset d'étudiants marocains simulés et créer specialement car aucun dataset marocain officiel n'existe}, il est utilisé pour l'entraînement et l'évaluation .
 \end{itemize}
 
 L'utilisateur renseigne sa filière du baccalauréat, son niveau, son centre d'intérêt principal ainsi que ses notes dans plusieurs matières. Le système traite ces informations, les encode, puis interroge un modèle \textit{Random Forest} pour produire une orientation recommandée.
@@ -286,6 +304,18 @@ Le système fonctionne selon le scénario suivant :
     \item le résultat est retourné puis affiché avec des parcours suggérés.
 \end{enumerate}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/Acceuil du site.png}}
+\caption{Acceuil du site.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/choix des notes et du profil.png}}
+\caption{choix des notes et du profil.png}
+\end{figure}
+
 \section{Orientations actuellement couvertes}
 Le modèle distingue actuellement les domaines suivants :
 \begin{itemize}[label=--]
@@ -304,6 +334,12 @@ Le modèle distingue actuellement les domaines suivants :
 Orientation recommandée : \textbf{Informatique} \\[0.2cm]
 Exemples de formations suggérées : \textbf{Développement Web, Data Science, Cybersécurité, Intelligence Artificielle, Cloud Computing}
 \end{mybox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/Réponse du modéle.png}}
+\caption{Réponse du modéle.png}
+\end{figure}
 
 %========================
 % CHAPTER 7
@@ -405,8 +441,20 @@ Chaque profil comporte notamment :
     \item l'orientation cible.
 \end{itemize}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/Morrcoan students csv.png}}
+\caption{Morrcoan students csv.png}
+\end{figure}
+
 \section{Origine des données}
 Dans la version actuelle, les données sont \textbf{générées de manière synthétique} via le script \texttt{generate\_dataset.py}. Cette approche permet de construire rapidement une base d'expérimentation cohérente, mais implique aussi que la solution devra être enrichie par des données réelles pour une mise en production.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/generateur de data d'etudiants marocains.png}}
+\caption{generateur de data d'etudiants marocains.png}
+\end{figure}
 
 \section{Approche de modélisation}
 Le problème traité est un problème de \textbf{classification supervisée multiclasse}. Le script d'entraînement repose sur un modèle \textbf{Random Forest}, choisi pour :
@@ -416,6 +464,12 @@ Le problème traité est un problème de \textbf{classification supervisée mult
     \item sa bonne capacité de généralisation dans un prototype ;
     \item sa compatibilité directe avec le pipeline actuel.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{\detokenize{screens/Entrainement du modele.png}}
+\caption{Entrainement du modele.png}
+\end{figure}
 
 \section{Type de filtrage utilisé}
 Le projet ne repose pas sur un filtrage collaboratif. Le \textbf{filtrage collaboratif} est généralement utilisé dans les systèmes de recommandation où l'on exploite les comportements de plusieurs utilisateurs similaires, par exemple les notes données à des films ou les achats réalisés par des clients.
@@ -598,9 +652,7 @@ Rédaction finale et soutenance &   &   &   & X \\
     \item le script d'entraînement du modèle ;
     \item le modèle entraîné et les fichiers sérialisés associés ;
     \item le dataset utilisé pour les expérimentations ;
-    \item le cahier des charges ;
     \item le rapport final de projet ;
-    \item la présentation de soutenance.
 \end{itemize}
 
 %========================
@@ -624,7 +676,7 @@ Le projet peut évoluer vers une version plus complète grâce aux amélioration
 \chapter{Difficultés Rencontrées Pendant le Développement}
 
 \section{Qualité du dataset}
-La difficulté principale a concerné la cohérence du dataset. Les premières versions contenaient des profils trop aléatoires : certaines orientations ne correspondaient pas suffisamment aux notes et aux centres d'intérêt. Par exemple, des profils faibles ou contradictoires pouvaient recevoir une orientation trop spécifique.
+La difficulté principale a concerné la cohérence du dataset génerer. Les premières versions contenaient des profils trop aléatoires : certaines orientations ne correspondaient pas suffisamment aux notes et aux centres d'intérêt. Par exemple, des profils faibles ou contradictoires pouvaient recevoir une orientation trop spécifique.
 
 Pour corriger ce problème, le dataset a été retravaillé afin de mieux séparer les profils :
 \begin{itemize}[label=--]

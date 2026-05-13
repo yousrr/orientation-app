@@ -182,6 +182,114 @@ h1 .gradient{
   text-transform:uppercase;
 }
 
+.ml-report{
+  background:var(--ink2);
+  border:1px solid var(--line);
+  border-radius:var(--r2);
+  padding:1.5rem;
+  margin:-1.5rem 0 3rem;
+}
+
+.ml-report-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  margin-bottom:1rem;
+}
+
+.ml-report-title{
+  font-family:'Syne',sans-serif;
+  font-size:.8rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--fg2);
+}
+
+.ml-report-sub{
+  font-size:.76rem;color:var(--fg3);
+  margin-top:.25rem;
+}
+
+.ml-badge{
+  flex-shrink:0;
+  background:rgba(16,185,129,.08);
+  border:1px solid rgba(16,185,129,.24);
+  border-radius:99px;
+  padding:6px 12px;
+  font-size:.72rem;
+  color:var(--emerald);
+  font-weight:600;
+}
+
+.metric-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:1rem;
+}
+
+.metric{
+  background:var(--ink3);
+  padding:1rem;
+}
+
+.metric-v{
+  font-family:'Syne',sans-serif;
+  font-size:1.25rem;
+  font-weight:800;
+  color:var(--fg);
+}
+
+.metric-k{
+  margin-top:.25rem;
+  font-size:.68rem;
+  color:var(--fg3);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+
+.report-table-wrap{
+  overflow-x:auto;
+}
+
+.report-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+}
+
+.report-table th,
+.report-table td{
+  padding:.55rem .65rem;
+  border-bottom:1px solid var(--line);
+  font-size:.78rem;
+  text-align:right;
+  white-space:nowrap;
+}
+
+.report-table th{
+  color:var(--fg3);
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.report-table th:first-child,
+.report-table td:first-child{
+  text-align:left;
+  color:var(--fg2);
+}
+
+.report-table tbody tr:last-child td{
+  border-bottom:none;
+}
+
+.report-table .strong td{
+  color:var(--fg);
+  font-weight:700;
+}
+
 /* ── DASHBOARD GRID ── */
 .grid{
   display:grid;
@@ -479,6 +587,59 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
       <div class="stat-l">Profils analysés</div>
     </div>
   </div>
+
+  <section class="ml-report" aria-label="Rapport de performance du modèle ML">
+    <div class="ml-report-head">
+      <div>
+        <div class="ml-report-title">Rapport de classification ML</div>
+        <div class="ml-report-sub">Validation sur 400 profils de test, 50 exemples par filière.</div>
+      </div>
+      <div class="ml-badge">Random Forest validé</div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric">
+        <div class="metric-v">0.97</div>
+        <div class="metric-k">Accuracy</div>
+      </div>
+      <div class="metric">
+        <div class="metric-v">0.97</div>
+        <div class="metric-k">Macro avg F1</div>
+      </div>
+      <div class="metric">
+        <div class="metric-v">0.97</div>
+        <div class="metric-k">Weighted avg</div>
+      </div>
+      <div class="metric">
+        <div class="metric-v">400</div>
+        <div class="metric-k">Support test</div>
+      </div>
+    </div>
+    <div class="report-table-wrap">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Filière</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-score</th>
+            <th>Support</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Architecture</td><td>0.96</td><td>1.00</td><td>0.98</td><td>50</td></tr>
+          <tr><td>Commerce</td><td>1.00</td><td>1.00</td><td>1.00</td><td>50</td></tr>
+          <tr><td>Droit</td><td>0.96</td><td>0.96</td><td>0.96</td><td>50</td></tr>
+          <tr><td>Informatique</td><td>0.94</td><td>0.94</td><td>0.94</td><td>50</td></tr>
+          <tr><td>Ingénierie</td><td>0.94</td><td>0.88</td><td>0.91</td><td>50</td></tr>
+          <tr><td>Langues</td><td>0.96</td><td>0.98</td><td>0.97</td><td>50</td></tr>
+          <tr><td>Médecine</td><td>0.98</td><td>1.00</td><td>0.99</td><td>50</td></tr>
+          <tr><td>Psychologie</td><td>1.00</td><td>0.98</td><td>0.99</td><td>50</td></tr>
+          <tr class="strong"><td>Macro avg</td><td>0.97</td><td>0.97</td><td>0.97</td><td>400</td></tr>
+          <tr class="strong"><td>Weighted avg</td><td>0.97</td><td>0.97</td><td>0.97</td><td>400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <form id="form">
   <div class="grid">
